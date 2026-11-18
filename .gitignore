@@ -1,0 +1,11 @@
+# Scratch space
+.local
+
+# OS detritus
+.DS_Store
+
+# Node
+node_modules/
+
+# rumdl
+.rumdl_cache/
