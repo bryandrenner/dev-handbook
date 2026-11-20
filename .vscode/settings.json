@@ -1,6 +1,3 @@
 {
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "[markdown]": {
-    "editor.defaultFormatter": "rvben.rumdl"
-  }
+  "editor.defaultFormatter": "esbenp.prettier-vscode"
 }

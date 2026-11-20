@@ -3,7 +3,6 @@
     "EditorConfig.EditorConfig",
     "esbenp.prettier-vscode",
     "hverlin.mise-vscode",
-    "nefrob.vscode-just-syntax",
-    "rvben.rumdl"
+    "nefrob.vscode-just-syntax"
   ]
 }
