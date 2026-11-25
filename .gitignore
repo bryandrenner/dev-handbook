@@ -12,5 +12,7 @@ node_modules/
 
 # Mise
 .vscode/mise-tools/
-mise.local.toml
+mise.*.local.lock
 mise.*.local.toml
+mise.local.lock
+mise.local.toml

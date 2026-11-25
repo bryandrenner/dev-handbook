@@ -134,18 +134,27 @@ Sources:
 
    [settings]
    lockfile = true
-   pin = true
    ```
 
    Replace the `min_version` with the desired minimum version.
 
-### 4. Add local mise overrides to `.gitignore`
+### 4. Configure Git for mise
 
 1. In `.gitignore`:
 
    ```text
-   mise.local.toml
+   .vscode/mise-tools/
+   mise.*.local.lock
    mise.*.local.toml
+   mise.local.lock
+   mise.local.toml
+   ```
+
+1. In `.gitattributes`:
+
+   ```text
+   mise.*.lock         linguist-generated=true
+   mise.lock           linguist-generated=true
    ```
 
 ## Post-clone setup

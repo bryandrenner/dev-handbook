@@ -1,3 +1,5 @@
 * text=auto eol=lf
 
-.vscode/*.json    linguist-language=jsonc
+.vscode/*.json      linguist-language=jsonc
+mise.*.lock         linguist-generated=true
+mise.lock           linguist-generated=true
