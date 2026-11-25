@@ -11,11 +11,9 @@
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
-    "prettier": "3.10.1",
-    "rumdl": "^0.3.4"
+    "prettier": "3.10.1"
   },
   "lint-staged": {
-    "*.md": "rumdl fmt",
-    "*.{ts,json}": "prettier --write --ignore-unknown"
+    "**/*": "prettier --write --ignore-unknown"
   }
 }

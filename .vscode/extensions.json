@@ -3,6 +3,6 @@
     "EditorConfig.EditorConfig",
     "esbenp.prettier-vscode",
     "hverlin.mise-vscode",
-    "nefrob.vscode-just-syntax"
+    "tombi-toml.tombi"
   ]
 }

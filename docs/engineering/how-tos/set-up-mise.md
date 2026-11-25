@@ -10,7 +10,7 @@ For your convenience, this document includes instructions that **will go stale o
 
 ## Workstation setup
 
-### 1. Install mise.
+### 1. Install mise
 
 1. Install mise:
 
@@ -32,7 +32,7 @@ For your convenience, this document includes instructions that **will go stale o
 
 Source: mise documentation, [Installing mise](https://mise.jdx.dev/installing-mise.html)
 
-### 2. Activate mise for interactive shells.
+### 2. Activate mise for interactive shells
 
 mise can ensure that a Terminal session automatically uses the tools and environment variables specified by the current directory's config (`mise.toml`). mise can also auto-install tools on first use.
 
@@ -47,8 +47,7 @@ mise can ensure that a Terminal session automatically uses the tools and environ
 
 1. Install completions:
 
-   > [!CAUTION]
-   > If you installed mise via Homebrew, then it already installed completions, and you can skip this step.
+   > [!CAUTION] If you installed mise via Homebrew, then it already installed completions, and you can skip this step.
 
    ```sh
    mise completion zsh --install
@@ -56,7 +55,7 @@ mise can ensure that a Terminal session automatically uses the tools and environ
 
 Source: mise documentation, [Activate mise in your shell | Zsh](https://mise.jdx.dev/shell-setup.html#zsh) and [Activate mise in your shell | Completions](https://mise.jdx.dev/shell-setup.html#autocompletion)
 
-### 3. Activate mise for non-interactive shells.
+### 3. Activate mise for non-interactive shells
 
 mise can enable processes spawned by GUI-launched apps, like VS Code's tasks and debug sessions, which inherit the login shell's environment and have a working directory with `mise.toml`, to resolve mise-managed tools.
 
@@ -70,7 +69,7 @@ Source: mise documentation, [Shims | Add shims to PATH](https://mise.jdx.dev/dev
 
 ## Repository setup
 
-### 1. Enable VS Code tasks and debug sessions to inherit the login shell profile (and therefore the mise shims).
+### 1. Enable VS Code tasks and debug sessions to inherit the login shell profile (and therefore the mise shims)
 
 1. In `.vscode/settings.json`:
 
@@ -85,7 +84,7 @@ Source: mise documentation, [Shims | Add shims to PATH](https://mise.jdx.dev/dev
 
 Source: mise documentation, [Editors and IDEs | VS Code | Task and debug terminals](https://mise.jdx.dev/ide-integration.html#vscode-automation-profile-for-macos)
 
-### 2. Set up the VS Code extensions.
+### 2. Set up the VS Code extensions
 
 1. Add these VS Code extensions to the recommendations:
 
@@ -96,15 +95,11 @@ Source: mise documentation, [Editors and IDEs | VS Code | Task and debug termina
 
    ```json
    {
-     "recommendations": [
-       "hverlin.mise-vscode",
-       "tombi-toml.tombi"
-     ]
+     "recommendations": ["hverlin.mise-vscode", "tombi-toml.tombi"]
    }
    ```
 
-   > [!TIP]
-   > Install these in a later step, once you have a dedicated VS Code profile.
+   > [!TIP] Install these in a later step, once you have a dedicated VS Code profile.
 
 1. Configure the Mise VSCode extension.
 
@@ -130,7 +125,7 @@ Sources:
 - mise documentation, [Editors and IDEs | VS Code](https://mise.jdx.dev/ide-integration.html#vscode)
 - the mise VS Code extension documentation, [Setting up the extension](https://hverlin.github.io/mise-vscode/tutorials/settinguptheextension)
 
-### 3. Add a mise configuration file.
+### 3. Add a mise configuration file
 
 1. Create `mise.toml` at the root of the repository:
 
@@ -144,7 +139,7 @@ Sources:
 
    Replace the `min_version` with the desired minimum version.
 
-### 4. Add local mise overrides to `.gitignore`.
+### 4. Add local mise overrides to `.gitignore`
 
 1. In `.gitignore`:
 
@@ -167,7 +162,7 @@ Sources:
 
    ```json
    {
-     "mise.mcpServers": [ "mise" ]
+     "mise.mcpServers": ["mise"]
    }
    ```
 

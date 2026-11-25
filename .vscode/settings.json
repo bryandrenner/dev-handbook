@@ -1,3 +1,13 @@
 {
-  "editor.defaultFormatter": "esbenp.prettier-vscode"
+  "debug.javascript.defaultRuntimeExecutable": {
+    "pwa-node": "${workspaceFolder}/.vscode/mise-tools/node"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "mise.configureExtensionsAutomatically": true,
+  "mise.configureExtensionsIncludeGlobalTools": false,
+  "mise.configureExtensionsUseSymLinks": true,
+  "terminal.integrated.automationProfile.osx": {
+    "path": "/bin/zsh",
+    "args": ["--login"]
+  }
 }

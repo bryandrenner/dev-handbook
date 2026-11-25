@@ -7,5 +7,10 @@
 # Node
 node_modules/
 
-# rumdl
-.rumdl_cache/
+# Husky
+.husky/_
+
+# Mise
+.vscode/mise-tools/
+mise.local.toml
+mise.*.local.toml
