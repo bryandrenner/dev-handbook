@@ -24,7 +24,7 @@ This is common when switching branches, pulling to the current branch, freshly c
 
 ### Format files
 
-This is uncommon, because files get formatted on pre-commit hook, and your editor likely autoformats on save.
+This is uncommon because files get formatted on pre-commit hook, and your editor can be configured to autoformat on save.
 
 ```
 mise run format
