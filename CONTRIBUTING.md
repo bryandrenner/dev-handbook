@@ -38,6 +38,16 @@ mise check-md
 
 Instead of running this directly, rely on it running as a part of `mise verify`.
 
+### Check TOML
+
+To check TOML files for syntax errors and schema violations:
+
+```sh
+mise check-toml
+```
+
+Instead of running this directly, rely on it running as a part of `mise verify`.
+
 ### Format files
 
 To format all auto-formattable files:

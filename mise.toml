@@ -5,6 +5,7 @@ lockfile = true
 
 [tools]
 "github:rvben/rumdl" = "0"
+"github:tombi-toml/tombi" = "1"
 node = "26.13.1"
 
 [hooks]
@@ -14,11 +15,15 @@ postinstall = "npm ci"
 description = "Check all Markdown files for syntax and structural issues"
 run = "rumdl check ."
 
+[tasks.check-toml]
+description = "Check all TOML files for syntax and schema issues"
+run = "tombi lint"
+
 [tasks.format]
 description = "Format all files"
-run = "npx prettier --write ."
+run = ["npx prettier --write .", "tombi format"]
 
 [tasks.verify]
 description = "Run all checks and tests"
-depends = ["check-md"]
+depends = ["check-md", "check-toml"]
 run = "npx tsc"

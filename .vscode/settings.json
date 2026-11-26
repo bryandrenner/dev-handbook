@@ -9,5 +9,8 @@
   "terminal.integrated.automationProfile.osx": {
     "path": "/bin/zsh",
     "args": ["--login"]
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tombi-toml.tombi"
   }
 }

@@ -26,6 +26,7 @@
     "typescript": "^6.0.3"
   },
   "lint-staged": {
-    "**/*": "prettier --write --ignore-unknown"
+    "**/*": "prettier --write --ignore-unknown",
+    "*.toml": "mise exec -- tombi format"
   }
 }
