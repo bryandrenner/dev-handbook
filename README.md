@@ -1,9 +1,8 @@
-# Dev Standards
+# Development Handbook
 
 My personal, opinionated principles and practices for software development
 
-> [!NOTE]
-> This repository is currently an unfinished WIP.
+> [!NOTE] This repository is currently an unfinished WIP.
 
 ## Features
 
