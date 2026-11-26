@@ -48,6 +48,16 @@ mise check-toml
 
 Instead of running this directly, rely on it running as a part of `mise verify`.
 
+### Check TypeScript
+
+To check TypeScript files:
+
+```sh
+mise check-ts
+```
+
+Instead of running this directly, rely on it running as a part of `mise verify`.
+
 ### Format files
 
 To format all auto-formattable files:

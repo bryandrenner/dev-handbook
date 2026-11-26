@@ -19,11 +19,14 @@ run = "rumdl check ."
 description = "Check all TOML files for syntax and schema issues"
 run = "tombi lint"
 
+[tasks.check-ts]
+description = "Type-check all TypeScript files"
+run = "npx tsc"
+
 [tasks.format]
 description = "Format all files"
 run = ["npx prettier --write .", "tombi format"]
 
 [tasks.verify]
 description = "Run all checks and tests"
-depends = ["check-md", "check-toml"]
-run = "npx tsc"
+depends = ["check-md", "check-toml", "check-ts"]
