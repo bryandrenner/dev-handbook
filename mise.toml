@@ -8,3 +8,7 @@ node = "26.13.1"
 
 [hooks]
 postinstall = "npm ci"
+
+[tasks.format]
+description = "Format all files"
+run = "npx prettier --write ."
