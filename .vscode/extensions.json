@@ -3,6 +3,7 @@
     "EditorConfig.EditorConfig",
     "esbenp.prettier-vscode",
     "hverlin.mise-vscode",
+    "rvben.rumdl",
     "tombi-toml.tombi"
   ]
 }

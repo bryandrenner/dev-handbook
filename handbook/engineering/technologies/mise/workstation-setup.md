@@ -57,7 +57,7 @@ mise can enable processes spawned by GUI-launched apps, like VS Code's tasks and
    eval "$(mise activate zsh --shims)"
    ```
 
-# Sources
+## Sources
 
 - [mise docs | Installing mise](https://mise.jdx.dev/installing-mise.html)
 - [mise docs | Activate mise in your shell | Zsh](https://mise.jdx.dev/shell-setup.html#zsh)

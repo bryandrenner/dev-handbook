@@ -18,9 +18,12 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@tsconfig/node26": "^26.0.1",
+    "@types/node": "^26.6.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.1",
-    "prettier": "3.10.1"
+    "prettier": "3.10.1",
+    "typescript": "^6.0.3"
   },
   "lint-staged": {
     "**/*": "prettier --write --ignore-unknown"

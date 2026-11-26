@@ -80,7 +80,7 @@ This split is the brainstorm's "scenario" and "tool" axes. Paths below are relat
 1. **Every topic and technology is a folder with a `README.md`.** People link to the folder, so splitting a doc later doesn't break their links. (GitHub redirects `blob/` URLs for folders to `tree/`.)
 2. **Name files by subject, not by position or date.** No ordering prefixes, and don't repeat the folder name (`technologies/mise/workstation-setup.md`). Use kebab-case. Include a doc-type word only when it's part of what the doc is (`image-checklist.md`). The only exception is `proposals/NNNN-slug.md`.
 3. **Keep it shallow.** At most `space/{general-topics,technologies}/name/doc.md`, plus the reserved `recipes/` and `boilerplate/`. Nothing new goes directly in a space folder except `principles/` and `proposals/`. If a recipe grows into a full how-to, it stays where it is.
-4. **Moving a file means leaving a tombstone.** A stub stays at the old path with "Moved to [new](…)". When a doc is split, the old path becomes an index.
+4. **Moving a file means leaving a tombstone.** A stub stays at the old path with "Moved to [new](https://example.com)". When a doc is split, the old path becomes an index.
 5. **Consumers link to `main`**, at a file or folder, and avoid deep heading anchors where they can.
 6. **Boilerplate paths are part of the public contract.** Never rename a boilerplate file without a tombstone.
 7. **`docs/brainstorm/` is unstable.** Drafts graduate into `handbook/` once they settle.

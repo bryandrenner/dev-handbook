@@ -20,12 +20,30 @@ mise install
 
 This is common when switching branches, pulling to the current branch, freshly cloning, or nuking.
 
+### Run all checks and tests
+
+```sh
+mise verify
+```
+
 ## Uncommon tasks
+
+### Check Markdown
+
+To check Markdown files for syntax errors and broken links between repo files:
+
+```sh
+mise check-md
+```
+
+Instead of running this directly, rely on it running as a part of `mise verify`.
 
 ### Format files
 
-This is uncommon because files get formatted on pre-commit hook, and your editor can be configured to autoformat on save.
+To format all auto-formattable files:
 
+```sh
+mise format
 ```
-mise run format
-```
+
+Instead of running this directly, configure your editor to format on save, and rely on the pre-commit hook to format files you've changed.

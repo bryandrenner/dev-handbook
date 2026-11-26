@@ -4,11 +4,21 @@ min_version = "2026.11.14"
 lockfile = true
 
 [tools]
+"github:rvben/rumdl" = "0"
 node = "26.13.1"
 
 [hooks]
 postinstall = "npm ci"
 
+[tasks.check-md]
+description = "Check all Markdown files for syntax and structural issues"
+run = "rumdl check ."
+
 [tasks.format]
 description = "Format all files"
 run = "npx prettier --write ."
+
+[tasks.verify]
+description = "Run all checks and tests"
+depends = ["check-md"]
+run = "npx tsc"

@@ -16,3 +16,6 @@ mise.*.local.lock
 mise.*.local.toml
 mise.local.lock
 mise.local.toml
+
+# rumdl
+.rumdl_cache/
