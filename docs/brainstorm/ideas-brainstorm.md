@@ -22,6 +22,8 @@ It would be nice if I could maintain them in this repository, link to them from 
 
 ## Organization
 
+> [!NOTE] Adopted: the structure in [folder-structure.md](folder-structure.md) supersedes this section. The rules are in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
 One way to potentially organize this is by tool and by scenario. An example directory structure:
 
 - tool
