@@ -1,4 +1,4 @@
-# Development Handbook
+# Development handbook
 
 My personal, opinionated principles and practices for software development
 
