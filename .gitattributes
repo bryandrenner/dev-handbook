@@ -3,3 +3,4 @@
 .vscode/*.json      linguist-language=jsonc
 mise.*.lock         linguist-generated=true
 mise.lock           linguist-generated=true
+package-lock.json   linguist-generated=true
