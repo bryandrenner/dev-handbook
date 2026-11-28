@@ -1,10 +1,13 @@
 # Scratch space
 .local
 
-# OS detritus
+# macOS
 .DS_Store
 
 # Node
+*.env
+*.log
+.env.*
 node_modules/
 
 # Husky
