@@ -6,7 +6,7 @@ This document assumes you use VS Code.
 
 This information is contemporary as of 2026-11-30.
 
-## 2. Set up the VS Code extensions
+## 1. Set up the VS Code extensions
 
 1. Add these VS Code extensions to the recommendations:
 
@@ -35,7 +35,7 @@ This information is contemporary as of 2026-11-30.
    }
    ```
 
-## 3. Add a rumdl configuration file
+## 2. Add a rumdl configuration file
 
 1. Create `.rumdl.toml` at the root of the repository:
 
@@ -83,7 +83,7 @@ This information is contemporary as of 2026-11-30.
    ]
    ```
 
-## 4. Configure Git for rumdl
+## 3. Configure Git for rumdl
 
 1. In `.gitignore`:
 
