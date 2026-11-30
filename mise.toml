@@ -11,6 +11,24 @@ node = "26.13.1"
 [hooks]
 postinstall = "npm ci"
 
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.format]
+description = "Format all files"
+run = ["prettier --write .", "tombi format"]
+
+[tasks.verify]
+description = "Run all checks and tests"
+depends = ["check-md", "check-toml", "check-ts"]
+
+# Internal tasks
+
+[tasks.lint-ts]
+description = "Lint all TypeScript files"
+run = "eslint"
+hide = true
+
 [tasks.check-md]
 description = "Check all Markdown files for syntax and structural issues"
 run = "rumdl check ."
@@ -20,13 +38,10 @@ description = "Check all TOML files for syntax and schema issues"
 run = "tombi lint"
 
 [tasks.check-ts]
+description = "Type-check and lint all TypeScript files"
+run = [{ task = "typecheck-ts" }, { task = "lint-ts" }]
+
+[tasks.typecheck-ts]
 description = "Type-check all TypeScript files"
-run = "npx tsc"
-
-[tasks.format]
-description = "Format all files"
-run = ["npx prettier --write .", "tombi format"]
-
-[tasks.verify]
-description = "Run all checks and tests"
-depends = ["check-md", "check-toml", "check-ts"]
+run = "tsc"
+hide = true
