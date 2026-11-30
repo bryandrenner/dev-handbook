@@ -1,4 +1,4 @@
-min_version = "2026.11.14"
+min_version = "2026.11.15"
 
 [settings]
 lockfile = true
@@ -9,7 +9,7 @@ lockfile = true
 node = "26.13.1"
 
 [hooks]
-postinstall = "npm ci"
+postinstall = [{ task = "restore-locked-deps" }]
 
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]
@@ -18,28 +18,40 @@ _.path = ["{{config_root}}/node_modules/.bin"]
 description = "Format all files"
 run = ["prettier --write .", "tombi format"]
 
+[tasks.restore-deps]
+description = "Restore all dependencies, potentially updating lockfiles"
+run = "npm install"
+
 [tasks.verify]
 description = "Run all checks and tests"
 depends = ["check-md", "check-toml", "check-ts"]
 
 # Internal tasks
 
+[tasks.check-md]
+description = "Check all Markdown files for syntax and structural issues"
+run = "rumdl check ."
+hide = true
+
+[tasks.check-toml]
+description = "Check all TOML files for syntax and schema issues"
+run = "tombi lint"
+hide = true
+
+[tasks.check-ts]
+description = "Type-check and lint all TypeScript files"
+run = [{ task = "typecheck-ts" }, { task = "lint-ts" }]
+hide = true
+
 [tasks.lint-ts]
 description = "Lint all TypeScript files"
 run = "eslint"
 hide = true
 
-[tasks.check-md]
-description = "Check all Markdown files for syntax and structural issues"
-run = "rumdl check ."
-
-[tasks.check-toml]
-description = "Check all TOML files for syntax and schema issues"
-run = "tombi lint"
-
-[tasks.check-ts]
-description = "Type-check and lint all TypeScript files"
-run = [{ task = "typecheck-ts" }, { task = "lint-ts" }]
+[tasks.restore-locked-deps]
+description = "Restore Npm-managed dependencies from the lockfile"
+run = "npm ci"
+hide = true
 
 [tasks.typecheck-ts]
 description = "Type-check all TypeScript files"
