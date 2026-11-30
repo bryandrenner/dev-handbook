@@ -34,9 +34,9 @@ This information is contemporary as of 2026-11-25.
    }
    ```
 
-   > [!TIP] Install these later in the [post-clone steps](./post-clone-steps.md), once you have a dedicated VS Code profile.
+   > [!TIP] Install these in a dedicated VS Code profile to avoid bloating the default profile.
 
-1. Configure the Mise VSCode extension.
+1. Configure the Mise and Tombi VSCode extensions.
 
    In `.vscode/settings.json`:
 
@@ -45,7 +45,10 @@ This information is contemporary as of 2026-11-25.
      "mise.configureExtensionsAutomatically": true,
      "mise.configureExtensionsIncludeGlobalTools": false,
      "mise.configureExtensionsUseSymLinks": true,
-     "mise.mcpServers": ["mise"]
+     "mise.mcpServers": ["mise"],
+     "[toml]": {
+       "editor.defaultFormatter": "tombi-toml.tombi"
+     }
    }
    ```
 
