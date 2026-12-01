@@ -31,11 +31,13 @@ depends = ["check-md", "check-toml", "check-ts"]
 [tasks.check-md]
 description = "Check all Markdown files for syntax and structural issues"
 run = "rumdl check ."
+output = "summary"
 hide = true
 
 [tasks.check-toml]
 description = "Check all TOML files for syntax and schema issues"
 run = "tombi lint"
+output = "summary"
 hide = true
 
 [tasks.check-ts]
@@ -46,6 +48,7 @@ hide = true
 [tasks.lint-ts]
 description = "Lint all TypeScript files"
 run = "eslint"
+output = "summary"
 hide = true
 
 [tasks.restore-locked-deps]
@@ -56,4 +59,5 @@ hide = true
 [tasks.typecheck-ts]
 description = "Type-check all TypeScript files"
 run = "tsc"
+output = "summary"
 hide = true
