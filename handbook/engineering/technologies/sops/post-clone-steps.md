@@ -20,7 +20,11 @@ Follow these steps in order in the same shell session.
    KEYCHAIN_FILENAME_PREFIX=your-repository-name-or-custom-value
    ```
 
-2. Create the identity and keychain.
+1. Come up with an unlock password for the keychain.
+
+   You're going to type this frequently. Make it PIN-like.
+
+1. Create the identity and keychain.
 
    ```sh
    AGE_IDENTITY=$(age-keygen | grep '^AGE-SECRET-KEY-')
@@ -30,19 +34,19 @@ Follow these steps in order in the same shell session.
    security add-generic-password -a "$USER" -s sops-age-identity -T /usr/bin/security -w "$AGE_IDENTITY" $KEYCHAIN
    ```
 
-3. (Optional) Copy the identity and paste it into your password manager.
+1. (Optional) Copy the identity and paste it into your password manager.
 
    ```sh
    printf '%s' "$AGE_IDENTITY" | pbcopy
    ```
 
-4. Unset the local variable containing the age identity.
+1. Unset the local variable containing the age identity.
 
    ```sh
    unset AGE_IDENTITY
    ```
 
-5. (Optional) Set the keychain to lock on sleep and relock after 10 minutes.
+1. (Optional) Set the keychain to lock on sleep and relock after 10 minutes.
 
    The default is lock on sleep and relock after 5 minutes.
 

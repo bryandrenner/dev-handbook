@@ -38,7 +38,19 @@ While the keychain is unlocked, any process running as you can read the item by 
 
 SOPS and age _will_ be installed, preferably later by a version manager (e.g. mise) and scoped to a repository.
 
-### 1. Configure SOPS to look up age identities in keychains
+### 1. Configure SOPS to edit secrets files using a hermetically sealed editor
+
+Vim is strongly recommended and is SOPS's default editor on macOS.
+
+For Vim add to `.zshrc`:
+
+```sh
+export SOPS_EDITOR='vim -n -u NONE -i NONE --cmd "set nobackup nowritebackup noundofile shell=/bin/false"'
+```
+
+Swap `vim` with `neovim` to invoke Neovim instead.
+
+### 2. Configure SOPS to look up age identities in keychains
 
 Add to `.zshrc`:
 
