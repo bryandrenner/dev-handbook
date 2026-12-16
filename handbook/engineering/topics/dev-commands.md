@@ -33,10 +33,23 @@ Most command names pair a verb with an **object**, which works like a namespace:
 5. **host:** the wiring between the machine and the cloned repo, such as trusted dev certificates, local URLs, and links with global tools
 6. **session:** the sessions of local dev tools, such as a running Podman machine or a signed-in AWS CLI
 7. **db:** a local database
-8. **infra:** a project's provisioned infrastructure in a deploy env.
+8. **infra:** a project's provisioned infrastructure in a deploy env. A repo of only infrastructure MAY [drop this object](#implied-objects).
 9. **deploy-env:** a deployed instance of the system, such as Dev, Staging, or Prod
 
-Some commands, such as `start`, `clean`, and `nuke`, have no object.
+Some commands, such as `start`, `clean`, and `nuke`, have no object. Others can drop theirs where context makes it obvious, as [Implied objects](#implied-objects) describes.
+
+### Implied objects
+
+An object tells apart the commands that share a verb. Where a repo's purpose already makes the object obvious, naming it adds only noise and typing, so the repo MAY drop it. For example, a repo of only infrastructure MAY name `preview-infra`, `provision-infra`, and `destroy-infra` as `preview`, `provision`, and `destroy`.
+
+A repo MAY drop an object only when all of these hold:
+
+- The repo's purpose makes the object obvious, such as a repo that holds only infrastructure. A single project can't drop an object in a repo whose purpose doesn't imply it.
+- The bare verb isn't a canonical command, such as `check`, `prep`, `test`, or `deploy`.
+- No other command in the repo gives the bare verb another meaning. Where one would, that command names its own object instead. For example, `deploy` also provisions infrastructure where AWS CDK, Pulumi, or the Serverless Framework runs it, so an infrastructure repo that includes an app to test or demonstrate its infrastructure names the app's command `deploy-app`.
+- The repo drops the object from all of that object's commands, not only some of them.
+
+A command with a dropped object keeps everything else that its spec says, including its scope, what it runs, its CI variant, and the [behavior](#behavior) rules for its verb.
 
 ### Verbs
 
@@ -75,7 +88,7 @@ To act on another deploy env. for one command, set the environment variable inli
 ### Behavior
 
 - Commands SHOULD be idempotent and convergent: safe to rerun, and quick when there's nothing to do.
-- Commands SHOULD change nothing beyond what their names say. `check`, `check-*`, `show-*`, `preview-*`, `audit-deps`, `test`, and `verify` MUST NOT change tracked files or any object's setup.
+- Commands SHOULD change nothing beyond what their names say. `check`, `check-*`, `show-*`, `preview`, `preview-*`, `audit-deps`, `test`, and `verify` MUST NOT change tracked files or any object's setup.
 - Only commands named with a destructive verb MAY destroy data or resources.
 - `clean` and `nuke` MUST NOT delete local config or secrets files, which can hold values that a contributor can't regenerate.
 - A `prep-*` command MUST stop when it needs the contributor to take action, such as filling in a secret, and say what to do.
@@ -428,6 +441,8 @@ prep-db:
 
 ### Infra
 
+A repo of only infrastructure MAY name these commands `preview`, `provision`, and `destroy`, as [Implied objects](#implied-objects) describes.
+
 ```yaml
 preview-infra:
   desc: Show the changes that provision-infra would make to the project's infrastructure in the selected deploy env., without making them.
@@ -659,7 +674,7 @@ full-verify: # only where the repo provides full-test
 
 ### Delivery
 
-When one tool provisions infrastructure and deploys code in a single step, such as AWS CDK, Pulumi, or the Serverless Framework, `deploy` runs that step.
+When one tool provisions infrastructure and deploys code in a single step, such as AWS CDK, Pulumi, or the Serverless Framework, `deploy` runs that step. Because of that overlap, in a repo that drops `-infra` from its infra commands, a `deploy` command names its own object, such as `deploy-app`, as [Implied objects](#implied-objects) describes.
 
 ```yaml
 build:
